@@ -50,6 +50,7 @@ public class LearningMod {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.SAPPHIRE.get());
+            event.accept(ModItems.RAW_SAPPHIRE.get());
         }
     }
 

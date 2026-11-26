@@ -12,6 +12,7 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LearningMod.MODID);
 
     public static final DeferredItem<Item> SAPPHIRE = ITEMS.registerSimpleItem("sapphire");
+    public static final DeferredItem<Item> RAW_SAPPHIRE = ITEMS.registerSimpleItem("raw_sapphire");
 
     // Register the Deferred Register to the mod event bus so items get registered
     public static void register(IEventBus modEventBus) {
