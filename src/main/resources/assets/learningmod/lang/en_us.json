@@ -1,5 +1,12 @@
 {
   "itemGroup.learningmod.sapphire_items": "Sapphire Items Tab",
+  "itemGroup.learningmod.sapphire_blocks": "Sapphire Blocks Tab",
   "item.learningmod.sapphire": "Sapphire",
-  "item.learningmod.raw_sapphire": "Raw Sapphire"
+  "item.learningmod.raw_sapphire": "Raw Sapphire",
+  "block.learningmod.sapphire_block": "Block of Sapphire",
+  "block.learningmod.raw_sapphire_block": "Block of Raw Sapphire",
+  "block.learningmod.sapphire_ore": "Sapphire Ore",
+  "block.learningmod.sapphire_deepslate_ore": "Deepslate Sapphire Ore",
+  "block.learningmod.sapphire_nether_ore": "Nether Sapphire Ore",
+  "block.learningmod.sapphire_end_ore": "End Sapphire Ore"
 }

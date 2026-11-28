@@ -1,5 +1,6 @@
 package io.github.aorlov05.learningmod;
 
+import io.github.aorlov05.learningmod.blocks.ModBlocks;
 import io.github.aorlov05.learningmod.creativemodetab.ModCreativeModeTabs;
 import io.github.aorlov05.learningmod.items.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -33,6 +34,7 @@ public class LearningMod {
 
         ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (LearningMod) to respond directly to events.
@@ -53,6 +55,16 @@ public class LearningMod {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.SAPPHIRE.get());
             event.accept(ModItems.RAW_SAPPHIRE.get());
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.RAW_SAPPHIRE_BLOCK.get());
+            event.accept(ModBlocks.SAPPHIRE_BLOCK.get());
+
+            event.accept(ModBlocks.SAPPHIRE_ORE.get());
+            event.accept(ModBlocks.SAPPHIRE_DEEPSLATE_ORE.get());
+            event.accept(ModBlocks.SAPPHIRE_NETHER_ORE.get());
+            event.accept(ModBlocks.SAPPHIRE_END_ORE.get());
         }
     }
 

@@ -1,11 +1,12 @@
 package io.github.aorlov05.learningmod.creativemodetab;
 
 import io.github.aorlov05.learningmod.LearningMod;
+import io.github.aorlov05.learningmod.blocks.ModBlocks;
 import io.github.aorlov05.learningmod.items.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -22,11 +23,27 @@ public class ModCreativeModeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + LearningMod.MODID + ".sapphire_items"))
                     .icon(() -> new ItemStack(ModItems.SAPPHIRE.get()))
-                    .withTabsBefore(CreativeModeTabs.INGREDIENTS)
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.SAPPHIRE.get());
                         output.accept(ModItems.RAW_SAPPHIRE.get());
                     })
+                    .build());
+
+    public static final Supplier<CreativeModeTab> SAPPHIRE_BLOCKS_TAB = CREATIVE_MODE_TABS.register(
+            "sapphire_blocks_tab",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup." + LearningMod.MODID + ".sapphire_blocks"))
+                    .icon(() -> new ItemStack(ModBlocks.SAPPHIRE_BLOCK.get()))
+                    .withTabsBefore(Identifier.fromNamespaceAndPath(LearningMod.MODID, "sapphire_items_tab"))
+                    .displayItems(((itemDisplayParameters, output) -> {
+                        output.accept(ModBlocks.RAW_SAPPHIRE_BLOCK.get());
+                        output.accept(ModBlocks.SAPPHIRE_BLOCK.get());
+
+                        output.accept(ModBlocks.SAPPHIRE_ORE.get());
+                        output.accept(ModBlocks.SAPPHIRE_DEEPSLATE_ORE.get());
+                        output.accept(ModBlocks.SAPPHIRE_NETHER_ORE.get());
+                        output.accept(ModBlocks.SAPPHIRE_END_ORE.get());
+                    }))
                     .build());
 
     public static void register(IEventBus iEventBus) {
