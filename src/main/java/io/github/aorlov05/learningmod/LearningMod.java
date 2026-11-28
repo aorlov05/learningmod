@@ -1,5 +1,6 @@
 package io.github.aorlov05.learningmod;
 
+import io.github.aorlov05.learningmod.creativemodetab.ModCreativeModeTabs;
 import io.github.aorlov05.learningmod.items.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
@@ -30,6 +31,7 @@ public class LearningMod {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
