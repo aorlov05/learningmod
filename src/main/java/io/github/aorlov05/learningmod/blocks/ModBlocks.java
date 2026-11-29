@@ -2,6 +2,8 @@ package io.github.aorlov05.learningmod.blocks;
 
 import io.github.aorlov05.learningmod.LearningMod;
 import io.github.aorlov05.learningmod.items.ModItems;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -53,6 +55,10 @@ public class ModBlocks {
         DeferredBlock<T> block = BLOCKS.registerBlock(name, function);
         ModItems.ITEMS.registerSimpleBlockItem(name, block);
         return block;
+    }
+
+    public static ResourceKey<Block> getRK(Block block) {
+        return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
     }
 
     public static void register(IEventBus iEventBus) {
