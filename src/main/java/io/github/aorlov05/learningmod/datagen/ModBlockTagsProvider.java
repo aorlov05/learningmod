@@ -3,7 +3,6 @@ package io.github.aorlov05.learningmod.datagen;
 import io.github.aorlov05.learningmod.LearningMod;
 import io.github.aorlov05.learningmod.blocks.ModBlocks;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.Tags;

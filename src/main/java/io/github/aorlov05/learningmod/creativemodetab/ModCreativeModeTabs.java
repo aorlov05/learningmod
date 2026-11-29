@@ -23,7 +23,7 @@ public class ModCreativeModeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + LearningMod.MODID + ".sapphire_items"))
                     .icon(() -> new ItemStack(ModItems.SAPPHIRE.get()))
-                    .displayItems((parameters, output) -> {
+                    .displayItems((_, output) -> {
                         output.accept(ModItems.SAPPHIRE.get());
                         output.accept(ModItems.RAW_SAPPHIRE.get());
                     })
@@ -35,7 +35,7 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("itemGroup." + LearningMod.MODID + ".sapphire_blocks"))
                     .icon(() -> new ItemStack(ModBlocks.SAPPHIRE_BLOCK.get()))
                     .withTabsBefore(Identifier.fromNamespaceAndPath(LearningMod.MODID, "sapphire_items_tab"))
-                    .displayItems(((itemDisplayParameters, output) -> {
+                    .displayItems(((_, output) -> {
                         output.accept(ModBlocks.RAW_SAPPHIRE_BLOCK.get());
                         output.accept(ModBlocks.SAPPHIRE_BLOCK.get());
 
