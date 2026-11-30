@@ -3,6 +3,7 @@ package io.github.aorlov05.learningmod;
 import io.github.aorlov05.learningmod.datagen.LearningModProvider;
 import io.github.aorlov05.learningmod.datagen.ModBlockLootTableProvider;
 import io.github.aorlov05.learningmod.datagen.ModBlockTagsProvider;
+import io.github.aorlov05.learningmod.datagen.ModRecipeProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,7 +24,8 @@ public class LearningDataGen {
     @SubscribeEvent
     public static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
         event.lootTable(new LootTableProvider.SubProviderEntry(
-                ModBlockLootTableProvider::new, LootContextParamSets.BLOCK));
+                ModBlockLootTableProvider::new, LootContextParamSets.BLOCK))
+                .recipe(ModRecipeProvider::new);
     }
 
 }

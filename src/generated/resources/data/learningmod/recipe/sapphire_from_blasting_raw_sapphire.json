@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "sapphire",
+  "ingredient": "learningmod:raw_sapphire",
+  "result": {
+    "id": "learningmod:sapphire"
+  }
+}

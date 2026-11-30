@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "sapphire",
+  "ingredients": [
+    "learningmod:sapphire_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "learningmod:sapphire"
+  }
+}
