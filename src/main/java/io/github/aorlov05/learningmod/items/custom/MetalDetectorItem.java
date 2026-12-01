@@ -27,19 +27,17 @@ public class MetalDetectorItem extends Item {
         BlockPos clickedPos = context.getClickedPos();
         Player player = context.getPlayer();
         if (!level.isClientSide()) {
+            // Damage item regardless of if ore is found
+            context.getItemInHand().hurtAndBreak(1, player, context.getHand());
             boolean foundBlock = false;
             for (int i = 0; i <= clickedPos.getY() + 64; i++) {
                 BlockPos testPos = clickedPos.below(i);
                 BlockState testBlock = level.getBlockState(testPos);
                 if (testBlock.is(Blocks.IRON_ORE) || testBlock.is(Blocks.DIAMOND_ORE)
                         || testBlock.is(ModBlocks.SAPPHIRE_ORE)) {
-                    context.getItemInHand().hurtAndBreak(1, player, context.getHand());
                     level.playSound(null, clickedPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS);
-                    // TODO Replace position with translatable key (ie %x, %y, %z)
-                    player.sendSystemMessage(Component.literal("Found ")
-                            .append(testBlock.getBlock().getName())
-                            .append(" at location ")
-                            .append(Component.literal(testPos.getX() + "," + testPos.getY() + "," + testPos.getZ())));
+                    player.sendSystemMessage(Component.translatable("item." + LearningMod.MODID + ".metal_detector.found_valuables",
+                            testBlock.getBlock().getName(), testPos.getX(), testPos.getY(), testPos.getZ()));
                     foundBlock = true;
                     break;
                 }
