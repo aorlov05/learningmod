@@ -19,6 +19,7 @@ public class LearningModProvider extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         itemModels.generateFlatItem(ModItems.SAPPHIRE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RAW_SAPPHIRE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.METAL_DETECTOR.get(), ModelTemplates.FLAT_ITEM);
 
         blockModels.createTrivialCube(ModBlocks.SAPPHIRE_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.RAW_SAPPHIRE_BLOCK.get());

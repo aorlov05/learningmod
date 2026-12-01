@@ -1,6 +1,8 @@
 {
   "itemGroup.learningmod.sapphire_items": "Sapphire Items Tab",
   "itemGroup.learningmod.sapphire_blocks": "Sapphire Blocks Tab",
+  "item.learningmod.metal_detector": "Metal Detector",
+  "item.learningmod.metal_detector.no_valuables": "No valuables found!",
   "item.learningmod.sapphire": "Sapphire",
   "item.learningmod.raw_sapphire": "Raw Sapphire",
   "block.learningmod.sapphire_block": "Block of Sapphire",

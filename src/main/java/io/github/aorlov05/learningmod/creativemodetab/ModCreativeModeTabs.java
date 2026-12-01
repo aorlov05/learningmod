@@ -26,6 +26,7 @@ public class ModCreativeModeTabs {
                     .displayItems((_, output) -> {
                         output.accept(ModItems.SAPPHIRE.get());
                         output.accept(ModItems.RAW_SAPPHIRE.get());
+                        output.accept(ModItems.METAL_DETECTOR.get());
                     })
                     .build());
 
